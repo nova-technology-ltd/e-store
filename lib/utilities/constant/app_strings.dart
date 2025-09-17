@@ -2,7 +2,7 @@ class AppStrings {
   static const appTextLogo = "𝓮𝓢𝓽𝓸𝓻𝓮";
   static const nairaSign = "₦";
   static const localURL = "http://192.168.137.1:9999";
-  static const liveUrl = "https://estore-backend-kt8g.onrender.com";
+  static const liveUrl = "https://e-store-backend-9vjt.onrender.com";
   static const termsAndCondition = """
   Terms and Conditions
 1. Introduction

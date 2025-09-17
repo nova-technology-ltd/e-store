@@ -43,95 +43,110 @@ class _SignInScreenState extends State<SignInScreen> {
   bool isChecked = false;
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(AppColors.whiteColor),
-      appBar: AppBar(
-        backgroundColor: const Color(AppColors.whiteColor),
-        surfaceTintColor: const Color(AppColors.whiteColor),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Spacer(),
-            SizedBox(
-              height: 100,
-                width: 100,
-                child: Image.asset(AppIcons.appLogo, color: const Color(AppColors.primaryColor),)),
-            const SizedBox(height: 15,),
-            CustomTextFieldOne(hintText: "Enter Email", controller: emailController, iconData: IconlyLight.message, isObscure: false,),
-            const SizedBox(height: 10,),
-            CustomTextFieldOne(hintText: "Enter Password", controller: passwordController, iconData: IconlyLight.lock, isObscure: isChecked ? false : true, suffixIcon: IconButton(onPressed: (){
-              setState(() {
-                isChecked = !isChecked;
-              });
-            }, icon: Icon(isChecked ? Icons.remove_red_eye : Icons.remove_red_eye_outlined, size: 22,)),),
-            const SizedBox(height: 15,),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth > 600) {
+          return const Scaffold(
+            backgroundColor: Colors.white,
+            body: Center(
+              child: Text(
+                'Please switch back to mobile view',
+                style: TextStyle(fontSize: 24),
+              ),
+            ),
+          );
+        }
+        return Scaffold(
+          backgroundColor: const Color(AppColors.whiteColor),
+          appBar: AppBar(
+            backgroundColor: const Color(AppColors.whiteColor),
+            surfaceTintColor: const Color(AppColors.whiteColor),
+          ),
+          body: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                const Spacer(),
+                SizedBox(
+                    height: 100,
+                    width: 100,
+                    child: Image.asset(AppIcons.appLogo, color: const Color(AppColors.primaryColor),)),
+                const SizedBox(height: 15,),
+                CustomTextFieldOne(hintText: "Enter Email", controller: emailController, iconData: IconlyLight.message, isObscure: false,),
+                const SizedBox(height: 10,),
+                CustomTextFieldOne(hintText: "Enter Password", controller: passwordController, iconData: IconlyLight.lock, isObscure: isChecked ? false : true, suffixIcon: IconButton(onPressed: (){
+                  setState(() {
+                    isChecked = !isChecked;
+                  });
+                }, icon: Icon(isChecked ? Icons.remove_red_eye : Icons.remove_red_eye_outlined, size: 22,)),),
+                const SizedBox(height: 15,),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    GestureDetector(
+                      onTap: (){
+                        Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()));
+                      },
+                      child: const Text(
+                        "Forgot Password?",
+                        style: TextStyle(
+                          color: Colors.grey,
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+                const SizedBox(height: 15,),
+                isLoading ? const CupertinoActivityIndicator() : CustomButton(title: "Sign In", onClick: (){
+                  if (emailController.text.trim().isNotEmpty && passwordController.text.trim().isNotEmpty) {
+                    loginUser(context, emailController.text.trim(), passwordController.text.trim());
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please provide all data")));
+                  }
+                }),
+                const Spacer(),
+                Row(
+                  children: [
+                    Expanded(child: Container(height: 1, width: MediaQuery.of(context).size.width, decoration: const BoxDecoration(color: Color(AppColors.primaryColor)),)),
+                    const Text(
+                      " or ",
+                      style: TextStyle(
+                          color: Colors.grey
+                      ),
+                    ),
+                    Expanded(child: Container(height: 1, width: MediaQuery.of(context).size.width, decoration: const BoxDecoration(color: Color(AppColors.primaryColor)),)),
+                  ],
+                ),
+                const SizedBox(height: 15,),
                 GestureDetector(
                   onTap: (){
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()));
+                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const NamesScreen()));
                   },
-                  child: const Text(
-                    "Forgot Password?",
-                    style: TextStyle(
-                      color: Colors.grey,
-                    ),
-                  ),
+                  child: RichText(text: const TextSpan(
+                      children: [
+                        TextSpan(
+                            text: "Don't have an account? ",
+                            style: TextStyle(
+                                color: Colors.grey,
+                                fontSize: 14
+                            )
+                        ),
+                        TextSpan(
+                            text: "Sign Up",
+                            style: TextStyle(
+                                color: Color(AppColors.primaryColor),
+                                fontSize: 14
+                            )
+                        ),
+                      ]
+                  )),
                 )
               ],
             ),
-            const SizedBox(height: 15,),
-            isLoading ? const CupertinoActivityIndicator() : CustomButton(title: "Sign In", onClick: (){
-              if (emailController.text.trim().isNotEmpty && passwordController.text.trim().isNotEmpty) {
-                loginUser(context, emailController.text.trim(), passwordController.text.trim());
-              } else {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Please provide all data")));
-              }
-            }),
-            const Spacer(),
-            Row(
-              children: [
-                Expanded(child: Container(height: 1, width: MediaQuery.of(context).size.width, decoration: const BoxDecoration(color: Color(AppColors.primaryColor)),)),
-                const Text(
-                  " or ",
-                  style: TextStyle(
-                    color: Colors.grey
-                  ),
-                ),
-                Expanded(child: Container(height: 1, width: MediaQuery.of(context).size.width, decoration: const BoxDecoration(color: Color(AppColors.primaryColor)),)),
-              ],
-            ),
-            const SizedBox(height: 15,),
-            GestureDetector(
-              onTap: (){
-                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const NamesScreen()));
-              },
-              child: RichText(text: const TextSpan(
-                children: [
-                  TextSpan(
-                    text: "Don't have an account? ",
-                    style: TextStyle(
-                      color: Colors.grey,
-                      fontSize: 14
-                    )
-                  ),
-                  TextSpan(
-                      text: "Sign Up",
-                      style: TextStyle(
-                          color: Color(AppColors.primaryColor),
-                          fontSize: 14
-                      )
-                  ),
-                ]
-              )),
-            )
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

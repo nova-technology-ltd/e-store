@@ -33,7 +33,23 @@ class MyApp extends StatelessWidget {
                 primarySwatch: Colors.blue,
                 visualDensity: VisualDensity.adaptivePlatformDensity,
               ),
-              home: const SplashScreen()),
+              home: LayoutBuilder(
+                builder: (context, constraints) {
+                  if (constraints.maxWidth > 600) {
+                    return const Scaffold(
+                      backgroundColor: Colors.white,
+                      body: Center(
+                        child: Text(
+                          'Please switch back to mobile view',
+                          style: TextStyle(fontSize: 24),
+                        ),
+                      ),
+                    );
+                  }
+
+                  return const SplashScreen();
+                },
+              )),
         ));
   }
 }
